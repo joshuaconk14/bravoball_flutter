@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'rive_asset_widget.dart';
 import '../constants/app_theme.dart';
+import '../constants/app_assets.dart';
 import '../utils/haptic_utils.dart';
 
 class InfoPopupWidget extends StatelessWidget {
@@ -14,7 +15,7 @@ class InfoPopupWidget extends StatelessWidget {
     required this.title,
     required this.description,
     this.onClose,
-    this.riveFileName = 'Bravo_Animation.riv',
+    this.riveFileName = AppAssets.bravoAnimation,
   });
 
   @override
@@ -134,7 +135,7 @@ class InfoPopupWidget extends StatelessWidget {
     required String title,
     required String description,
     VoidCallback? onClose,
-    String riveFileName = 'Bravo_Animation.riv',
+    String riveFileName = AppAssets.bravoAnimation,
   }) {
     showDialog(
       context: context,

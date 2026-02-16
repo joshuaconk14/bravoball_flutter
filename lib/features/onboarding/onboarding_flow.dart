@@ -8,6 +8,7 @@ import 'onboarding_questions.dart';
 import '../../widgets/bravo_button.dart';
 import '../../features/auth/login_view.dart';
 import '../../constants/app_theme.dart';
+import '../../constants/app_assets.dart';
 import '../../services/onboarding_service.dart';
 import '../../models/onboarding_model.dart';
 import '../../services/user_manager_service.dart'; // ✅ NEW: Import user manager

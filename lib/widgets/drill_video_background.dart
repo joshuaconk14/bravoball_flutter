@@ -6,6 +6,7 @@ import 'dart:ui';
 import 'package:rive/rive.dart' as rive hide Animation;
 import 'rive_asset_widget.dart';
 import '../constants/app_theme.dart';
+import '../constants/app_assets.dart';
 
 class DrillVideoBackground extends StatefulWidget {
   final String videoUrl;

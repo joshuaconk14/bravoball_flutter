@@ -74,6 +74,15 @@ android {
             // proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
+
+    // Support for 16 KB page sizes - required by Google Play (Nov 2025+)
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false  // Use uncompressed, 16KB-aligned libraries
+            // Ensure native libraries are stored uncompressed for proper alignment
+            pickFirsts += listOf("**/libc++_shared.so")
+        }
+    }
 }
 
 flutter {
