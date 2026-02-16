@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:rive/rive.dart' hide LinearGradient, Image;
+import 'package:rive/rive.dart' hide Animation, LinearGradient;
 import '../../constants/app_theme.dart';
-import '../../constants/app_assets.dart';
+import '../../widgets/rive_asset_widget.dart';
 import '../../services/audio_service.dart';
 import '../../services/ad_service.dart'; // ✅ ADDED: Import AdService
 import '../../utils/haptic_utils.dart';
@@ -345,8 +345,8 @@ class _SessionCompletionViewState extends State<SessionCompletionView>
         child: SizedBox(
           width: 120,
           height: 120,
-          child: RiveAnimation.asset(
-            AppAssets.bravoAnimation,
+          child: RiveAssetWidget(
+            assetPath: 'assets/rive/Bravo_Animation.riv',
             fit: BoxFit.contain,
           ),
         ),

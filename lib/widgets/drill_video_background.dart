@@ -3,7 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:video_player/video_player.dart';
 import 'dart:io';
 import 'dart:ui';
-import 'package:rive/rive.dart' as rive;
+import 'package:rive/rive.dart' as rive hide Animation;
+import 'rive_asset_widget.dart';
 import '../constants/app_theme.dart';
 import '../constants/app_assets.dart';
 
@@ -273,8 +274,8 @@ class _DrillVideoBackgroundState extends State<DrillVideoBackground> {
             Container(
               width: 120,
               height: 120,
-              child: rive.RiveAnimation.asset(
-                AppAssets.bravoAnimation,
+              child: RiveAssetWidget(
+                assetPath: 'assets/rive/Bravo_Animation.riv',
                 fit: BoxFit.contain,
               ),
             ),

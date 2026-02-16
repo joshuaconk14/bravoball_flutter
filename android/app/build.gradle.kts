@@ -18,16 +18,16 @@ if (keystorePropertiesFile.exists()) {
 android {
     namespace = "com.bravoball.app.bravoball_flutter"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = "28.2.13676358"  // Updated for 16 KB page size support (matches rive.ndk.version)
+    ndkVersion = "28.1.13356709"  // Match Rive override for 16 KB page size (Google Play)
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
         isCoreLibraryDesugaringEnabled = true
     }
 
     kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
+        jvmTarget = JavaVersion.VERSION_17.toString()
     }
 
     defaultConfig {
@@ -35,26 +35,25 @@ android {
         applicationId = "com.bravoball.app.bravoball_flutter"
         // Optimized for maximum compatibility and Play Store compliance
         minSdk = flutter.minSdkVersion  // Android 6.0 (API 23) - Covers ~98% of active Android devices
-        targetSdk = 35  // Required for Google Play Store submission (Android 14)
+        targetSdk = 35  // Required for Google Play Store submission (Android 15)
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-
-        // Support for multiple CPU architectures including 64-bit devices
-        // Note: x86_64 included for emulator testing (debug builds)
-        // For release builds, x86_64 will be excluded via splits to avoid Rive 16KB page size issues
-        ndk {
-            abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64")
-            // x86_64 included for emulator testing
-            // Release builds will exclude x86_64 via splits configuration
-        }
         
-        // Support for 16 KB page sizes - NDK r27+ configuration
-        // This ensures native libraries built with CMake are 16KB-aligned
-        externalNativeBuild {
-            cmake {
-                // Enable 16 KB page size support for native libraries
-                arguments += listOf("-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON")
-            }
+        // Include all architectures so existing users can upgrade
+        // 16KB check applies to 64-bit only; Rive 0.14 ships compliant libs
+        ndk {
+            abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+        }
+    }
+    
+    // ✅ FIX: Enable 16 KB page size support (required by Google Play)
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+        // Ensure proper alignment for 16 KB page sizes
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
 
